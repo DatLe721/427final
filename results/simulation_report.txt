@@ -1,0 +1,143 @@
+Data: SYNTHETIC stand-in graph (not the Higgs network; see header of this script)
+  nodes=8,000  follower edges=98,437  (reversed into information-flow graph G)
+  Louvain communities=19  max coreness=23  degree assortativity=-0.257  Spearman(d_out, coreness)=0.64
+  top-50 by degree: mean coreness 14.0;  top-50 by coreness: mean d_out 39;  overlap of the two sets = 0/50
+
+Selecting seeds ...
+
+Monte Carlo: 5 models x 5 strategies x 5 budgets x 200 runs
+  finished DD (primary)  [28s]
+  finished DD low-lambda  [51s]
+  finished IC p=0.05  [52s]
+  finished IC p=1/d_in  [55s]
+  finished Linear Threshold  [66s]
+
+==============================================================================
+UNIQUE REACH (% of all users ever activated), mean +/- 95% CI
+==============================================================================
+
+DD (primary)
+  strategy                  k=1             k=5            k=10            k=25            k=50
+  Random          10.03 +/-1.34   33.05 +/-1.53   45.71 +/-1.34   62.48 +/-0.70   73.13 +/-0.50
+  Degree          49.64 +/-0.33   75.93 +/-0.20   84.60 +/-0.13   93.29 +/-0.07   97.51 +/-0.03
+  Betweenness     30.70 +/-0.73   59.61 +/-0.39   73.65 +/-0.24   86.48 +/-0.13   91.89 +/-0.09
+  k-Core          34.35 +/-0.64   62.90 +/-0.37   72.24 +/-0.27   82.28 +/-0.20   87.64 +/-0.16
+  Core-Bridge     34.13 +/-0.64   63.44 +/-0.35   73.01 +/-0.30   83.41 +/-0.18   88.08 +/-0.15
+
+DD low-lambda
+  strategy                  k=1             k=5            k=10            k=25            k=50
+  Random           1.66 +/-0.33    7.68 +/-0.72   13.28 +/-0.74   26.42 +/-0.74   37.79 +/-0.65
+  Degree          15.82 +/-0.31   43.59 +/-0.25   58.60 +/-0.23   78.18 +/-0.14   89.73 +/-0.09
+  Betweenness      6.28 +/-0.33   23.25 +/-0.44   38.27 +/-0.33   60.88 +/-0.26   73.10 +/-0.19
+  k-Core           8.24 +/-0.33   26.70 +/-0.38   37.04 +/-0.35   51.67 +/-0.32   61.72 +/-0.28
+  Core-Bridge      8.02 +/-0.35   27.45 +/-0.39   38.04 +/-0.32   53.47 +/-0.34   62.70 +/-0.29
+
+IC p=0.05
+  strategy                  k=1             k=5            k=10            k=25            k=50
+  Random           0.07 +/-0.03    0.26 +/-0.05    0.58 +/-0.09    1.36 +/-0.12    2.44 +/-0.15
+  Degree           0.61 +/-0.08    3.08 +/-0.14    5.64 +/-0.16   11.75 +/-0.15   19.98 +/-0.14
+  Betweenness      0.17 +/-0.04    0.93 +/-0.10    2.17 +/-0.15    5.86 +/-0.17    9.68 +/-0.16
+  k-Core           0.29 +/-0.07    1.25 +/-0.13    1.95 +/-0.13    4.08 +/-0.15    6.37 +/-0.16
+  Core-Bridge      0.20 +/-0.04    1.23 +/-0.12    2.09 +/-0.15    4.19 +/-0.16    6.27 +/-0.15
+
+IC p=1/d_in
+  strategy                  k=1             k=5            k=10            k=25            k=50
+  Random           0.27 +/-0.15    0.81 +/-0.35    1.62 +/-0.43    3.83 +/-0.54    7.52 +/-0.65
+  Degree           3.59 +/-0.50   11.71 +/-0.61   18.63 +/-0.58   30.58 +/-0.38   42.62 +/-0.24
+  Betweenness      0.65 +/-0.30    4.55 +/-0.63    8.24 +/-0.66   19.17 +/-0.57   26.55 +/-0.44
+  k-Core           0.87 +/-0.34    4.45 +/-0.59    7.36 +/-0.70   14.43 +/-0.67   19.71 +/-0.59
+  Core-Bridge      0.54 +/-0.22    3.81 +/-0.55    6.12 +/-0.64   13.30 +/-0.65   19.68 +/-0.58
+
+Linear Threshold
+  strategy                  k=1             k=5            k=10            k=25            k=50
+  Random           0.45 +/-0.64    2.03 +/-0.93    4.00 +/-1.41    8.95 +/-1.76   15.91 +/-2.47
+  Degree           6.87 +/-1.61   24.14 +/-2.48   44.94 +/-2.44   71.88 +/-1.73   91.34 +/-0.62
+  Betweenness      1.26 +/-0.62   10.20 +/-1.96   20.07 +/-2.57   45.81 +/-2.51   64.16 +/-1.99
+  k-Core           1.56 +/-0.99   11.43 +/-2.12   18.35 +/-2.39   37.66 +/-2.74   53.12 +/-2.46
+  Core-Bridge      1.02 +/-0.45    9.17 +/-1.88   13.14 +/-2.20   33.64 +/-2.63   54.42 +/-2.35
+
+COMMUNITY COVERAGE (number of Louvain communities reached; DD model)
+  strategy            k=1       k=5      k=10      k=25      k=50
+  Random             16.5      19.0      19.0      19.0      19.0
+  Degree             19.0      19.0      19.0      19.0      19.0
+  Betweenness        19.0      19.0      19.0      19.0      19.0
+  k-Core             19.0      19.0      19.0      19.0      19.0
+  Core-Bridge        19.0      19.0      19.0      19.0      19.0
+
+SEED REDUNDANCY (union of audiences / sum of audiences; 1.0 = no overlap, computed with no simulation)
+  strategy            k=1       k=5      k=10      k=25      k=50
+  Random            1.000     0.999     0.988     0.979     0.957
+  Degree            1.000     0.856     0.754     0.548     0.346
+  Betweenness       1.000     0.969     0.973     0.824     0.705
+  k-Core            1.000     0.897     0.900     0.820     0.710
+  Core-Bridge       1.000     0.991     0.978     0.894     0.793
+
+CORE-BRIDGE theta sweep (DD model, reach %)
+  theta               k=1       k=5      k=10      k=25      k=50
+  0.05              35.68     63.99     73.10     83.06     87.19
+  0.1               34.16     63.80     72.61     83.17     88.14
+  0.2               35.15     63.58     71.15     82.69     88.30
+  0.4               34.75     63.42     71.29     82.77     88.16
+
+==============================================================================
+HYPOTHESIS TESTS (95% CI on difference of means)
+==============================================================================
+
+H1  k-Core reach > Degree reach at every k
+   DD (primary)       NOT SUPPORTED   k=1:-15.29pp  k=5:-13.03pp  k=10:-12.37pp  k=25:-11.02pp  k=50:-9.86pp
+   DD low-lambda      NOT SUPPORTED   k=1:-7.58pp  k=5:-16.89pp  k=10:-21.57pp  k=25:-26.51pp  k=50:-28.01pp
+   IC p=0.05          NOT SUPPORTED   k=1:-0.33pp  k=5:-1.83pp  k=10:-3.69pp  k=25:-7.67pp  k=50:-13.61pp
+   IC p=1/d_in        NOT SUPPORTED   k=1:-2.72pp  k=5:-7.26pp  k=10:-11.26pp  k=25:-16.15pp  k=50:-22.90pp
+   Linear Threshold   NOT SUPPORTED   k=1:-5.30pp  k=5:-12.71pp  k=10:-26.59pp  k=25:-34.22pp  k=50:-38.22pp
+
+H2  Core-Bridge > k-Core on community coverage (k>=5) AND reach gap widens with k
+   DD (primary)       NOT SUPPORTED coverage better at 0/4 budgets; reach gap (pp) by k: 5:+0.54, 10:+0.78, 25:+1.14, 50:+0.44
+   DD low-lambda      PARTLY        coverage better at 0/4 budgets; reach gap (pp) by k: 5:+0.75, 10:+1.00, 25:+1.80, 50:+0.98
+   IC p=0.05          PARTLY        coverage better at 3/4 budgets; reach gap (pp) by k: 5:-0.02, 10:+0.14, 25:+0.11, 50:-0.11
+   IC p=1/d_in        NOT SUPPORTED coverage better at 0/4 budgets; reach gap (pp) by k: 5:-0.64, 10:-1.24, 25:-1.13, 50:-0.04
+   Linear Threshold   PARTLY        coverage better at 0/4 budgets; reach gap (pp) by k: 5:-2.26, 10:-5.21, 25:-4.02, 50:+1.30
+
+H3  Betweenness reach < k-Core reach at every k
+   DD (primary)       MIXED (2/5)   k=1:+3.65pp  k=5:+3.29pp  k=10:-1.41pp  k=25:-4.20pp  k=50:-4.25pp
+   DD low-lambda      MIXED (2/5)   k=1:+1.96pp  k=5:+3.44pp  k=10:-1.24pp  k=25:-9.20pp  k=50:-11.38pp
+   IC p=0.05          MIXED (2/5)   k=1:+0.12pp  k=5:+0.33pp  k=10:-0.22pp  k=25:-1.79pp  k=50:-3.30pp
+   IC p=1/d_in        NOT SUPPORTED   k=1:+0.22pp  k=5:-0.10pp  k=10:-0.87pp  k=25:-4.73pp  k=50:-6.83pp
+   Linear Threshold   NOT SUPPORTED   k=1:+0.31pp  k=5:+1.23pp  k=10:-1.72pp  k=25:-8.16pp  k=50:-11.04pp
+
+H4  Under Linear Threshold the Core-Bridge advantage shrinks or reverses relative to simple contagion
+    (delta = Core-Bridge reach - k-Core reach; supported if delta_LT is significantly below delta_other
+     at every k>=5, and the sign flips at >=1 budget)
+   vs IC p=0.05       PARTLY        k=5: LT -2.26 vs -0.02; k=10: LT -5.21 vs +0.14; k=25: LT -4.02 vs +0.11; k=50: LT +1.30 vs -0.11  (pp)
+   vs IC p=1/d_in     PARTLY        k=5: LT -2.26 vs -0.64; k=10: LT -5.21 vs -1.24; k=25: LT -4.02 vs -1.13; k=50: LT +1.30 vs -0.04  (pp)
+   vs DD (primary)    PARTLY        k=5: LT -2.26 vs +0.54; k=10: LT -5.21 vs +0.78; k=25: LT -4.02 vs +1.14; k=50: LT +1.30 vs +0.44  (pp)
+   vs DD low-lambda   PARTLY        k=5: LT -2.26 vs +0.75; k=10: LT -5.21 vs +1.00; k=25: LT -4.02 vs +1.80; k=50: LT +1.30 vs +0.98  (pp)
+
+H5  Edges that carried retweets have lower neighbourhood overlap than comparable edges that did not
+   activity source: SIMULATED cascades (circular; pipeline check only)
+   SUPPORTED [synthetic activity: circular, pipeline check only]: mean overlap transmitting=0.0238 vs matched non-transmitting=0.0247  diff=-0.0009 [-0.0016, -0.0002]  Mann-Whitney p=0.0015  (matched n=19,849 per group, stratified by endpoint degree)
+
+==============================================================================
+SUMMARY
+==============================================================================
+  H1  DD (primary)       NOT SUPPORTED
+  H1  DD low-lambda      NOT SUPPORTED
+  H1  IC p=0.05          NOT SUPPORTED
+  H1  IC p=1/d_in        NOT SUPPORTED
+  H1  Linear Threshold   NOT SUPPORTED
+  H2  DD (primary)       NOT SUPPORTED
+  H2  DD low-lambda      PARTLY
+  H2  IC p=0.05          PARTLY
+  H2  IC p=1/d_in        NOT SUPPORTED
+  H2  Linear Threshold   PARTLY
+  H3  DD (primary)       MIXED (2/5)
+  H3  DD low-lambda      MIXED (2/5)
+  H3  IC p=0.05          MIXED (2/5)
+  H3  IC p=1/d_in        NOT SUPPORTED
+  H3  Linear Threshold   NOT SUPPORTED
+  H4  IC p=0.05          PARTLY
+  H4  IC p=1/d_in        PARTLY
+  H4  DD (primary)       PARTLY
+  H4  DD low-lambda      PARTLY
+  H5  -                  SUPPORTED [synthetic activity: circular, pipeline check only]
+
+Total time 78s
