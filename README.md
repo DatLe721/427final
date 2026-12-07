@@ -140,5 +140,6 @@ python higgs_seeding_simulation.py --help
 
 ## Command used for data
 
-``` python higgs_seeding_simulation.py --download --subsample 200000 --runs 20 --pivots 100 
+``` text
+python higgs_seeding_simulation.py --download --subsample 200000 --runs 20 --pivots 100 
 ```
